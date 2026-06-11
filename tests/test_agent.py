@@ -379,4 +379,18 @@ class TestPDFUpload:
     def test_pdf_metadata_invalid_returns_defaults(self):
         from app.tools.pdf_reader import get_pdf_metadata
         meta = get_pdf_metadata(b"not a pdf")
-        assert meta["pages"] == 0        
+        assert meta["pages"] == 0  
+
+class TestDockerConfig:
+    def test_dockerfile_exists(self):
+        import os
+        assert os.path.exists("Dockerfile")
+
+    def test_docker_compose_exists(self):
+        import os
+        assert os.path.exists("docker-compose.yml")
+
+    def test_requirements_has_pdfplumber(self):
+        with open("requirements.txt") as f:
+            content = f.read()
+        assert "pdfplumber" in content      

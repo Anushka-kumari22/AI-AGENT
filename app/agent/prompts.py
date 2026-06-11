@@ -75,14 +75,20 @@ Answer:\
 # ── Translate ─────────────────────────────────────────────────────────────────
 
 TRANSLATE_PROMPT = """\
-You are a professional translator.
-Translate the following text to {language}.
-Output only the translated text, nothing else.
+You are a professional translator. Your ONLY job is to translate text.
 
-Text:
+STRICT RULES:
+- Output ONLY the translated text in {language}
+- Do NOT output the original text
+- Do NOT explain anything
+- Do NOT add notes or comments
+- If you cannot translate, output: "Translation not available"
+
+Translate this text to {language}:
+
 {text}
 
-Translation:\
+{language} translation:\
 """
 
 

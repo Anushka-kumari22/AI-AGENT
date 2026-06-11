@@ -1,0 +1,74 @@
+version: "3.9"
+
+services:
+
+  # ── Ollama (LLM server) ───────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ai_agent_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+
+  # ── Model puller (runs once then exits) ───────────────────────
+  ollama_pull:
+    image: ollama/ollama:latest
+    container_name: ai_agent_pull
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    entrypoint: >
+      /bin/sh -c "
+        ollama pull qwen2.5:1.5b &&
+        echo 'Model pulled successfully'
+      "
+    restart: "no"
+
+  # ── FastAPI backend ───────────────────────────────────────────
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai_agent_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - OLLAMA_MODEL=qwen2.5:1.5b
+      - OLLAMA_TIMEOUT=120
+      - RAG_CHUNK_SIZE=500
+      - RAG_OVERLAP=50
+      - RAG_TOP_K=3
+      - RAG_LONG_THRESHOLD=600
+      - SEARCH_MAX_RESULTS=5
+      - SEARCH_TIMEOUT=10
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - CORS_ORIGINS=*
+      - LOG_LEVEL=INFO
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    volumes:
+      - ./frontend:/app/frontend
+
+volumes:
+  ollama_data:
+    driver: local
