@@ -1,0 +1,1 @@
+# Root conftest — adds project root to sys.path automatically
