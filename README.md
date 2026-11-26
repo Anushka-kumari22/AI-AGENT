@@ -1,4 +1,3 @@
-<div align="center">
 
 # 🔬 AI-AGENT: Privacy-First Local RAG Research Workspace
 
@@ -10,10 +9,7 @@ Runs 100% on your machine. No API keys. No cloud. No cost.
 ![Ollama](https://img.shields.io/badge/Ollama-Qwen2.5-000000)
 ![ChromaDB](https://img.shields.io/badge/ChromaDB-vector%20store-FF6F00)
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-230%2B%20offline-brightgreen)
-![License](https://img.shields.io/badge/data-never%20leaves%20your%20machine-blueviolet)
-
-</div>
+!
 
 ---
 
@@ -283,4 +279,3 @@ Key environment variables (set in `.env`):
 
 *If you are hiring for ML, applied science or backend roles, I'd love to talk about the design decisions behind this project.*
 
-</div>
